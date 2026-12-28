@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760"><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#000"/></marker></defs><rect width="1120" height="760" fill="#fff"/>
+<rect x="24" y="22" width="360" height="78" rx="0" stroke="#000" stroke-width="1.5" fill="#fff"/>
+<text x="204.0" y="51" text-anchor="middle" font-size="20" font-weight="700" font-family="Times New Roman,serif" fill="#000">stream_generator.py</text>
+<text x="204.0" y="78" text-anchor="middle" font-size="17" font-weight="400" font-family="Times New Roman,serif" fill="#000">Из CSV в JSONEachRow, Round Robin</text>
+<rect x="450" y="22" width="646" height="78" rx="0" stroke="#000" stroke-width="1.5" fill="#fff"/>
+<text x="773.0" y="51" text-anchor="middle" font-size="20" font-weight="700" font-family="Times New Roman,serif" fill="#000">Kafka  /  sp500_stream</text>
+<text x="773.0" y="78" text-anchor="middle" font-size="17" font-weight="400" font-family="Times New Roman,serif" fill="#000">3 партиции по 41 256 сообщений, коэффициент репликации 1</text>
+<path d="M384 61 H448" stroke="#000" stroke-width="2.4" fill="none" marker-end="url(#arrow)" />
+<path d="M580 100 V124 H284 V163" stroke="#000" stroke-width="2.4" fill="none" marker-end="url(#arrow)" />
+<path d="M867 100 V163" stroke="#000" stroke-width="2.4" fill="none" marker-end="url(#arrow)" />
+<text x="305" y="151" text-anchor="start" font-size="17" font-weight="400" font-family="Times New Roman,serif" fill="#000">clickhouse_sp500_group</text>
+<text x="846" y="148" text-anchor="end" font-size="17" font-weight="400" font-family="Times New Roman,serif" fill="#000">airflow_kafka_watcher_group</text>
+<rect x="24" y="166" width="520" height="110" rx="0" stroke="#000" stroke-width="1.5" fill="#fff"/>
+<text x="284.0" y="195" text-anchor="middle" font-size="20" font-weight="700" font-family="Times New Roman,serif" fill="#000">staging.sp500_queue</text>
+<text x="284.0" y="222" text-anchor="middle" font-size="17" font-weight="400" font-family="Times New Roman,serif" fill="#000">Kafka Engine, staging.mv_sp500_kafka</text>
+<text x="284.0" y="246" text-anchor="middle" font-size="17" font-weight="400" font-family="Times New Roman,serif" fill="#000">staging.sp500_raw, MergeTree, TTL 30 дней</text>
+<rect x="584" y="166" width="512" height="110" rx="0" stroke="#000" stroke-width="1.5" fill="#fff"/>
+<text x="840.0" y="195" text-anchor="middle" font-size="20" font-weight="700" font-family="Times New Roman,serif" fill="#000">sp500_kafka_watcher_dag</text>
+<text x="840.0" y="222" text-anchor="middle" font-size="17" font-weight="400" font-family="Times New Roman,serif" fill="#000">wait_for_kafka_stream, consume_microbatch</text>
+<text x="840.0" y="246" text-anchor="middle" font-size="17" font-weight="400" font-family="Times New Roman,serif" fill="#000">trigger_incremental_etl_dag, deferred</text>
+<path d="M840 276 V316" stroke="#000" stroke-width="2.4" fill="none" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<rect x="584" y="318" width="512" height="139" rx="0" stroke="#000" stroke-width="1.5" fill="#fff"/>
+<text x="840.0" y="347" text-anchor="middle" font-size="20" font-weight="700" font-family="Times New Roman,serif" fill="#000">sp500_incremental_etl_dag</text>
+<text x="840.0" y="374" text-anchor="middle" font-size="17" font-weight="400" font-family="Times New Roman,serif" fill="#000">SqlSensor, load_group.get_max_raw_inserted_at</text>
+<text x="840.0" y="398" text-anchor="middle" font-size="17" font-weight="400" font-family="Times New Roman,serif" fill="#000">load_valid_data   +   load_error_data</text>
+<text x="840.0" y="422" text-anchor="middle" font-size="17" font-weight="400" font-family="Times New Roman,serif" fill="#000">check_results, notify</text>
+<rect x="24" y="318" width="520" height="139" rx="0" stroke="#000" stroke-width="1.5" fill="#fff"/>
+<text x="284.0" y="347" text-anchor="middle" font-size="20" font-weight="700" font-family="Times New Roman,serif" fill="#000">staging.sp500_parsed, sp500_classified</text>
+<text x="284.0" y="374" text-anchor="middle" font-size="17" font-weight="400" font-family="Times New Roman,serif" fill="#000">Окно (start, end], проверка полей</text>
+<text x="284.0" y="398" text-anchor="middle" font-size="17" font-weight="400" font-family="Times New Roman,serif" fill="#000">staging.sp500_valid_view</text>
+<text x="284.0" y="422" text-anchor="middle" font-size="17" font-weight="400" font-family="Times New Roman,serif" fill="#000">staging.sp500_errors_view</text>
+<path d="M284 276 V316" stroke="#000" stroke-width="2.4" fill="none" marker-end="url(#arrow)" />
+<path d="M584 383 H547" stroke="#000" stroke-width="2.4" fill="none" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<path d="M167 457 V472 H170 V501" stroke="#000" stroke-width="2.4" fill="none" marker-end="url(#arrow)" />
+<path d="M392 457 V472 H545 V501" stroke="#000" stroke-width="2.4" fill="none" marker-end="url(#arrow)" />
+<path d="M913 457 V501" stroke="#000" stroke-width="2.4" fill="none" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<rect x="24" y="504" width="298" height="78" rx="0" stroke="#000" stroke-width="1.5" fill="#fff"/>
+<text x="173.0" y="533" text-anchor="middle" font-size="20" font-weight="700" font-family="Times New Roman,serif" fill="#000">staging.sp500_errors</text>
+<text x="173.0" y="560" text-anchor="middle" font-size="17" font-weight="400" font-family="Times New Roman,serif" fill="#000">14 851, карантин</text>
+<rect x="362" y="504" width="366" height="78" rx="0" stroke="#000" stroke-width="1.5" fill="#fff"/>
+<text x="545.0" y="533" text-anchor="middle" font-size="20" font-weight="700" font-family="Times New Roman,serif" fill="#000">storage.sp500_clean</text>
+<text x="545.0" y="560" text-anchor="middle" font-size="17" font-weight="400" font-family="Times New Roman,serif" fill="#000">108 917, MergeTree</text>
+<rect x="768" y="504" width="328" height="78" rx="0" stroke="#000" stroke-width="1.5" fill="#fff"/>
+<text x="932.0" y="533" text-anchor="middle" font-size="20" font-weight="700" font-family="Times New Roman,serif" fill="#000">storage.sp500_batches</text>
+<text x="932.0" y="560" text-anchor="middle" font-size="17" font-weight="400" font-family="Times New Roman,serif" fill="#000">Границы и баланс окон</text>
+<path d="M545 582 V603 H284 V626" stroke="#000" stroke-width="2.4" fill="none" marker-end="url(#arrow)" />
+<path d="M545 603 H840 V626" stroke="#000" stroke-width="2.4" fill="none" marker-end="url(#arrow)" />
+<rect x="24" y="629" width="512" height="112" rx="0" stroke="#000" stroke-width="1.5" fill="#fff"/>
+<text x="280.0" y="658" text-anchor="middle" font-size="20" font-weight="700" font-family="Times New Roman,serif" fill="#000">data_marts.mv_sp500_daily</text>
+<text x="280.0" y="685" text-anchor="middle" font-size="17" font-weight="400" font-family="Times New Roman,serif" fill="#000">data_marts.sp500_daily, AggregatingMergeTree</text>
+<text x="280.0" y="709" text-anchor="middle" font-size="17" font-weight="400" font-family="Times New Roman,serif" fill="#000">data_marts.v_sp500_daily, день и направление</text>
+<rect x="584" y="629" width="512" height="112" rx="0" stroke="#000" stroke-width="1.5" fill="#fff"/>
+<text x="840.0" y="658" text-anchor="middle" font-size="20" font-weight="700" font-family="Times New Roman,serif" fill="#000">data_marts.mv_sp500_monthly</text>
+<text x="840.0" y="685" text-anchor="middle" font-size="17" font-weight="400" font-family="Times New Roman,serif" fill="#000">data_marts.sp500_monthly, AggregatingMergeTree</text>
+<text x="840.0" y="709" text-anchor="middle" font-size="17" font-weight="400" font-family="Times New Roman,serif" fill="#000">data_marts.v_sp500_monthly, месяц и тикер</text>
+</svg>

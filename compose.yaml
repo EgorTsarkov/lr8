@@ -1,0 +1,120 @@
+name: lr8-sp500
+x-airflow: &airflow
+  image: lr8-sp500-airflow:2.11.2
+  build: ./airflow
+  environment: &env
+    AIRFLOW__CORE__FERNET_KEY: ${LAB_FERNET_KEY:?Run python lab.py setup first}
+    AIRFLOW__WEBSERVER__WEB_SERVER_MASTER_TIMEOUT: "300"
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__CORE__PARALLELISM: "3"
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:sp500demo@airflow-postgres/airflow
+    AIRFLOW__WEBSERVER__SECRET_KEY: ${LAB_WEB_SECRET:?Run python lab.py setup first}
+    AIRFLOW__WEBSERVER__WORKERS: "2"
+    AIRFLOW__WEBSERVER__EXPOSE_CONFIG: "false"
+    AIRFLOW__API__AUTH_BACKENDS: airflow.api.auth.backend.basic_auth,airflow.api.auth.backend.session
+    AIRFLOW__SCHEDULER__PARSING_PROCESSES: "1"
+    AIRFLOW__SCHEDULER__DAG_DIR_LIST_INTERVAL: "15"
+    AIRFLOW__SCHEDULER__MIN_FILE_PROCESS_INTERVAL: "20"
+    AIRFLOW__CORE__MIN_SERIALIZED_DAG_UPDATE_INTERVAL: "5"
+    PYTHONPATH: /opt/airflow/dags
+  volumes:
+    - ./airflow/dags:/opt/airflow/dags:ro
+    - ./airflow/init.sh:/opt/airflow/init.sh:ro
+    - ./data:/opt/airflow/data:ro
+    - ./stream_generator.py:/opt/airflow/stream_generator.py:ro
+    - airlogs:/opt/airflow/logs
+  depends_on:
+    airflow-init: {condition: service_completed_successfully}
+services:
+  kafka:
+    image: apache/kafka:3.9.1
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_BROKER_SESSION_TIMEOUT_MS: 30000
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_HEAP_OPTS: "-Xms192m -Xmx384m"
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      CLUSTER_ID: Q8s9HejhTMa0XTu3sfVwXw
+    volumes: [kafka-data:/var/lib/kafka/data]
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/localhost/9092'"]
+      interval: 8s
+      timeout: 5s
+      retries: 20
+  topic-init:
+    image: apache/kafka:3.9.1
+    depends_on:
+      kafka: {condition: service_healthy}
+    entrypoint: ["/opt/kafka/bin/kafka-topics.sh"]
+    command: ["--bootstrap-server", "kafka:9092", "--create", "--if-not-exists", "--topic", "sp500_stream", "--partitions", "3", "--replication-factor", "1"]
+  clickhouse:
+    image: clickhouse/clickhouse-server:25.8
+    depends_on:
+      topic-init: {condition: service_completed_successfully}
+    ports:
+      - "127.0.0.1:18123:8123"
+      - "127.0.0.1:19000:9000"
+      - "${LAB_VM_IP:-127.0.0.1}:38123:8123"
+    environment:
+      CLICKHOUSE_USER: lab
+      CLICKHOUSE_PASSWORD: sp500demo
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: "1"
+    volumes:
+      - ch25-data:/var/lib/clickhouse
+      - ./sql:/lab:ro
+      - ./clickhouse.xml:/etc/clickhouse-server/config.d/lab.xml:ro
+    healthcheck:
+      test: ["CMD", "clickhouse-client", "--user", "lab", "--password", "sp500demo", "-q", "SELECT 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+  airflow-postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: sp500demo
+      POSTGRES_DB: airflow
+    volumes: [metadata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "airflow"]
+      interval: 5s
+      retries: 15
+  airflow-init:
+    <<: *airflow
+    depends_on:
+      airflow-postgres: {condition: service_healthy}
+    command: bash /opt/airflow/init.sh
+  airflow-webserver:
+    <<: *airflow
+    command: webserver
+    ports:
+      - "127.0.0.1:18080:8080"
+      - "${LAB_VM_IP:-127.0.0.1}:38080:8080"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/health"]
+      interval: 15s
+      timeout: 8s
+      retries: 20
+  airflow-scheduler:
+    <<: *airflow
+    command: scheduler
+  airflow-triggerer:
+    <<: *airflow
+    command: triggerer
+volumes:
+  airlogs:
+  ch25-data:
+  metadata:
+  kafka-data:

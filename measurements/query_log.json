@@ -1,0 +1,354 @@
+[
+  {
+    "query_id": "lr8_1111541876b3_base_0",
+    "query_duration_ms": 13,
+    "read_rows": 8862,
+    "read_bytes": 141792,
+    "projections": []
+  },
+  {
+    "query_id": "lr8_1111541876b3_base_1",
+    "query_duration_ms": 9,
+    "read_rows": 8862,
+    "read_bytes": 141792,
+    "projections": []
+  },
+  {
+    "query_id": "lr8_1111541876b3_base_2",
+    "query_duration_ms": 31,
+    "read_rows": 8862,
+    "read_bytes": 141792,
+    "projections": []
+  },
+  {
+    "query_id": "lr8_1111541876b3_base_3",
+    "query_duration_ms": 9,
+    "read_rows": 8862,
+    "read_bytes": 141792,
+    "projections": []
+  },
+  {
+    "query_id": "lr8_1111541876b3_base_4",
+    "query_duration_ms": 8,
+    "read_rows": 8862,
+    "read_bytes": 141792,
+    "projections": []
+  },
+  {
+    "query_id": "lr8_1111541876b3_base_5",
+    "query_duration_ms": 13,
+    "read_rows": 8862,
+    "read_bytes": 141792,
+    "projections": []
+  },
+  {
+    "query_id": "lr8_1111541876b3_base_6",
+    "query_duration_ms": 24,
+    "read_rows": 8862,
+    "read_bytes": 141792,
+    "projections": []
+  },
+  {
+    "query_id": "lr8_1111541876b3_base_7",
+    "query_duration_ms": 23,
+    "read_rows": 8862,
+    "read_bytes": 141792,
+    "projections": []
+  },
+  {
+    "query_id": "lr8_1111541876b3_mart_0",
+    "query_duration_ms": 63,
+    "read_rows": 100,
+    "read_bytes": 3584,
+    "projections": []
+  },
+  {
+    "query_id": "lr8_1111541876b3_mart_1",
+    "query_duration_ms": 13,
+    "read_rows": 100,
+    "read_bytes": 3584,
+    "projections": []
+  },
+  {
+    "query_id": "lr8_1111541876b3_mart_2",
+    "query_duration_ms": 21,
+    "read_rows": 100,
+    "read_bytes": 3584,
+    "projections": []
+  },
+  {
+    "query_id": "lr8_1111541876b3_mart_3",
+    "query_duration_ms": 73,
+    "read_rows": 100,
+    "read_bytes": 3584,
+    "projections": []
+  },
+  {
+    "query_id": "lr8_1111541876b3_mart_4",
+    "query_duration_ms": 8,
+    "read_rows": 100,
+    "read_bytes": 3584,
+    "projections": []
+  },
+  {
+    "query_id": "lr8_1111541876b3_mart_5",
+    "query_duration_ms": 18,
+    "read_rows": 100,
+    "read_bytes": 3584,
+    "projections": []
+  },
+  {
+    "query_id": "lr8_1111541876b3_mart_6",
+    "query_duration_ms": 24,
+    "read_rows": 100,
+    "read_bytes": 3584,
+    "projections": []
+  },
+  {
+    "query_id": "lr8_1111541876b3_mart_7",
+    "query_duration_ms": 27,
+    "read_rows": 100,
+    "read_bytes": 3584,
+    "projections": []
+  },
+  {
+    "query_id": "lr8_1111541876b3_projection_0",
+    "query_duration_ms": 164,
+    "read_rows": 1024,
+    "read_bytes": 16384,
+    "projections": [
+      "storage.sp500_clean.by_session"
+    ]
+  },
+  {
+    "query_id": "lr8_1111541876b3_projection_1",
+    "query_duration_ms": 9,
+    "read_rows": 1024,
+    "read_bytes": 16384,
+    "projections": [
+      "storage.sp500_clean.by_session"
+    ]
+  },
+  {
+    "query_id": "lr8_1111541876b3_projection_2",
+    "query_duration_ms": 27,
+    "read_rows": 1024,
+    "read_bytes": 16384,
+    "projections": [
+      "storage.sp500_clean.by_session"
+    ]
+  },
+  {
+    "query_id": "lr8_1111541876b3_projection_3",
+    "query_duration_ms": 7,
+    "read_rows": 1024,
+    "read_bytes": 16384,
+    "projections": [
+      "storage.sp500_clean.by_session"
+    ]
+  },
+  {
+    "query_id": "lr8_1111541876b3_projection_4",
+    "query_duration_ms": 9,
+    "read_rows": 1024,
+    "read_bytes": 16384,
+    "projections": [
+      "storage.sp500_clean.by_session"
+    ]
+  },
+  {
+    "query_id": "lr8_1111541876b3_projection_5",
+    "query_duration_ms": 14,
+    "read_rows": 1024,
+    "read_bytes": 16384,
+    "projections": [
+      "storage.sp500_clean.by_session"
+    ]
+  },
+  {
+    "query_id": "lr8_1111541876b3_projection_6",
+    "query_duration_ms": 30,
+    "read_rows": 1024,
+    "read_bytes": 16384,
+    "projections": [
+      "storage.sp500_clean.by_session"
+    ]
+  },
+  {
+    "query_id": "lr8_1111541876b3_projection_7",
+    "query_duration_ms": 11,
+    "read_rows": 1024,
+    "read_bytes": 16384,
+    "projections": [
+      "storage.sp500_clean.by_session"
+    ]
+  },
+  {
+    "query_id": "lr8_1111541876b3_raw_0",
+    "query_duration_ms": 236,
+    "read_rows": 123768,
+    "read_bytes": 16060575,
+    "projections": []
+  },
+  {
+    "query_id": "lr8_1111541876b3_raw_1",
+    "query_duration_ms": 172,
+    "read_rows": 123768,
+    "read_bytes": 16060575,
+    "projections": []
+  },
+  {
+    "query_id": "lr8_1111541876b3_raw_2",
+    "query_duration_ms": 162,
+    "read_rows": 123768,
+    "read_bytes": 16060575,
+    "projections": []
+  },
+  {
+    "query_id": "lr8_1111541876b3_raw_3",
+    "query_duration_ms": 114,
+    "read_rows": 123768,
+    "read_bytes": 16060575,
+    "projections": []
+  },
+  {
+    "query_id": "lr8_1111541876b3_raw_4",
+    "query_duration_ms": 67,
+    "read_rows": 123768,
+    "read_bytes": 16060575,
+    "projections": []
+  },
+  {
+    "query_id": "lr8_1111541876b3_raw_5",
+    "query_duration_ms": 79,
+    "read_rows": 123768,
+    "read_bytes": 16060575,
+    "projections": []
+  },
+  {
+    "query_id": "lr8_1111541876b3_raw_6",
+    "query_duration_ms": 175,
+    "read_rows": 123768,
+    "read_bytes": 16060575,
+    "projections": []
+  },
+  {
+    "query_id": "lr8_1111541876b3_raw_7",
+    "query_duration_ms": 81,
+    "read_rows": 123768,
+    "read_bytes": 16060575,
+    "projections": []
+  },
+  {
+    "query_id": "lr8_1111541876b3_skip_off_0",
+    "query_duration_ms": 45,
+    "read_rows": 108917,
+    "read_bytes": 871336,
+    "projections": []
+  },
+  {
+    "query_id": "lr8_1111541876b3_skip_off_1",
+    "query_duration_ms": 16,
+    "read_rows": 108917,
+    "read_bytes": 871336,
+    "projections": []
+  },
+  {
+    "query_id": "lr8_1111541876b3_skip_off_2",
+    "query_duration_ms": 26,
+    "read_rows": 108917,
+    "read_bytes": 871336,
+    "projections": []
+  },
+  {
+    "query_id": "lr8_1111541876b3_skip_off_3",
+    "query_duration_ms": 18,
+    "read_rows": 108917,
+    "read_bytes": 871336,
+    "projections": []
+  },
+  {
+    "query_id": "lr8_1111541876b3_skip_off_4",
+    "query_duration_ms": 10,
+    "read_rows": 108917,
+    "read_bytes": 871336,
+    "projections": []
+  },
+  {
+    "query_id": "lr8_1111541876b3_skip_off_5",
+    "query_duration_ms": 22,
+    "read_rows": 108917,
+    "read_bytes": 871336,
+    "projections": []
+  },
+  {
+    "query_id": "lr8_1111541876b3_skip_off_6",
+    "query_duration_ms": 39,
+    "read_rows": 108917,
+    "read_bytes": 871336,
+    "projections": []
+  },
+  {
+    "query_id": "lr8_1111541876b3_skip_off_7",
+    "query_duration_ms": 51,
+    "read_rows": 108917,
+    "read_bytes": 871336,
+    "projections": []
+  },
+  {
+    "query_id": "lr8_1111541876b3_skip_on_0",
+    "query_duration_ms": 65,
+    "read_rows": 3584,
+    "read_bytes": 28672,
+    "projections": []
+  },
+  {
+    "query_id": "lr8_1111541876b3_skip_on_1",
+    "query_duration_ms": 10,
+    "read_rows": 3584,
+    "read_bytes": 28672,
+    "projections": []
+  },
+  {
+    "query_id": "lr8_1111541876b3_skip_on_2",
+    "query_duration_ms": 65,
+    "read_rows": 3584,
+    "read_bytes": 28672,
+    "projections": []
+  },
+  {
+    "query_id": "lr8_1111541876b3_skip_on_3",
+    "query_duration_ms": 21,
+    "read_rows": 3584,
+    "read_bytes": 28672,
+    "projections": []
+  },
+  {
+    "query_id": "lr8_1111541876b3_skip_on_4",
+    "query_duration_ms": 9,
+    "read_rows": 3584,
+    "read_bytes": 28672,
+    "projections": []
+  },
+  {
+    "query_id": "lr8_1111541876b3_skip_on_5",
+    "query_duration_ms": 15,
+    "read_rows": 3584,
+    "read_bytes": 28672,
+    "projections": []
+  },
+  {
+    "query_id": "lr8_1111541876b3_skip_on_6",
+    "query_duration_ms": 24,
+    "read_rows": 3584,
+    "read_bytes": 28672,
+    "projections": []
+  },
+  {
+    "query_id": "lr8_1111541876b3_skip_on_7",
+    "query_duration_ms": 8,
+    "read_rows": 3584,
+    "read_bytes": 28672,
+    "projections": []
+  }
+]

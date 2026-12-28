@@ -1,0 +1,4 @@
+Topic: sp500_stream	TopicId: Y3FrhcZ3Rh2tQGev1iAcTg	PartitionCount: 3	ReplicationFactor: 1	Configs: 
+	Topic: sp500_stream	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: sp500_stream	Partition: 1	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: sp500_stream	Partition: 2	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 

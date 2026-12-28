@@ -1,0 +1,56 @@
+{
+  "raw": {
+    "query_duration_ms": 114,
+    "read_rows": 123768,
+    "read_bytes": 16060575,
+    "result": [
+      "443",
+      "2587028610"
+    ]
+  },
+  "base": {
+    "query_duration_ms": 13,
+    "read_rows": 8862,
+    "read_bytes": 141792,
+    "result": [
+      "443",
+      "2587028610"
+    ]
+  },
+  "projection": {
+    "query_duration_ms": 11,
+    "read_rows": 1024,
+    "read_bytes": 16384,
+    "result": [
+      "443",
+      "2587028610"
+    ]
+  },
+  "mart": {
+    "query_duration_ms": 21,
+    "read_rows": 100,
+    "read_bytes": 3584,
+    "result": [
+      "443",
+      "2587028610"
+    ]
+  },
+  "skip_off": {
+    "query_duration_ms": 22,
+    "read_rows": 108917,
+    "read_bytes": 871336,
+    "result": [
+      "37",
+      "14995757420"
+    ]
+  },
+  "skip_on": {
+    "query_duration_ms": 15,
+    "read_rows": 3584,
+    "read_bytes": 28672,
+    "result": [
+      "37",
+      "14995757420"
+    ]
+  }
+}

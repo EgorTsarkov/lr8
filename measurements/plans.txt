@@ -1,0 +1,68 @@
+base
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression ((WHERE + Change column names to column identifiers))
+        ReadFromMergeTree (storage.sp500_clean)
+        Indexes:
+          MinMax
+            Keys:
+              event_time
+            Condition: and((event_time in (-Inf, '1750118400')), (event_time in ['1750032000', +Inf)))
+            Parts: 2/21
+            Granules: 35/426
+          Partition
+            Keys:
+              toYYYYMM(event_time)
+            Condition: and((toYYYYMM(event_time) in (-Inf, 202506]), (toYYYYMM(event_time) in [202506, +Inf)))
+            Parts: 2/2
+            Granules: 35/35
+          PrimaryKey
+            Keys:
+              event_time
+            Condition: and((event_time in (-Inf, '1750118400')), (event_time in ['1750032000', +Inf)))
+            Parts: 2/2
+            Granules: 35/35
+            Search Algorithm: generic exclusion search
+            Ranges: 2
+
+projection
+Expression ((Project names + Projection))
+  Aggregating
+    Expression
+      ReadFromMergeTree (by_session)
+      Indexes:
+        PrimaryKey
+          Keys:
+            event_time
+          Condition: and((event_time in (-Inf, '1750118400')), (event_time in ['1750032000', +Inf)))
+          Parts: 2/2
+          Granules: 4/35
+          Search Algorithm: binary search
+          Ranges: 2
+
+skip_on
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Filter ((WHERE + Change column names to column identifiers))
+        ReadFromMergeTree (storage.sp500_clean)
+        Indexes:
+          MinMax
+            Condition: true
+            Parts: 21/21
+            Granules: 426/426
+          Partition
+            Condition: true
+            Parts: 21/21
+            Granules: 426/426
+          PrimaryKey
+            Condition: true
+            Parts: 21/21
+            Granules: 426/426
+          Skip
+            Name: ix_volume
+            Description: minmax GRANULARITY 1
+            Parts: 10/21
+            Granules: 14/426
+            Ranges: 14

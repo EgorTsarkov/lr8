@@ -1,0 +1,1 @@
+{"delivered": {"0": 37906, "1": 37906, "2": 37906}, "dry_run": false, "start": 10051, "total": 113718, "types": {"broken": 4548, "business": 9097, "valid": 100073}}

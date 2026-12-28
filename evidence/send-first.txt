@@ -1,0 +1,1 @@
+{"delivered": {"0": 17, "1": 17, "2": 17}, "dry_run": false, "start": 1, "total": 51, "types": {"broken": 2, "business": 4, "valid": 45}}
