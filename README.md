@@ -1,6 +1,6 @@
 # ЛР8. Потоковая обработка котировок S&P 500
 
-**Царьков Егор Юрьевич, 3413.** [Отчёт PDF](LR8_SP500.pdf), [Отчёт Markdown](REPORT.md)
+**Царьков Егор Юрьевич, 3413.** [Отчёт PDF](LR8.pdf), [Отчёт Markdown](REPORT.md)
 
 В проекте обработано 123 768 дневных свечей. Из них 108 917 попали в таблицу фактов, 9 901 отбракованы по правилам качества, 4 950 не прошли разбор JSON. В отчёте приведены схема, скриншоты, границы загрузок и результаты замеров.
 
@@ -15,7 +15,7 @@
 На стенде установлены Ubuntu Server 24.04, Python 3.12 и Docker Compose 2.40.3. Для сборки нужны доступ в интернет и права на запуск Docker. Скопируйте папку проекта в домашний каталог Ubuntu. Проверьте адрес сетевого адаптера Host-Only командой `ip -br -4 addr`. Если адрес отличается, замените его в командах ниже и в настройках подключения. Не публикуйте порты с учебными паролями в общедоступной сети.
 
 ```bash
-cd ~/lr8-sp500
+cd ~/lr8
 export LAB_VM_IP=192.168.56.101
 python3 stream_generator.py --dry-run
 python3 lab.py setup
@@ -56,7 +56,7 @@ python3 benchmark.py
 Включите Ubuntu-Server и подключитесь по SSH к `192.168.56.101`, порт `22`, либо через проброс VirtualBox к `127.0.0.1`, порт `2222`. В Ubuntu выполните команды.
 
 ```bash
-cd ~/lr8-sp500
+cd ~/lr8
 docker compose up -d --no-deps --no-build kafka airflow-postgres
 docker compose up -d --no-deps --no-build clickhouse
 docker compose up -d --no-deps --no-build airflow-triggerer airflow-scheduler
@@ -108,9 +108,9 @@ docker compose exec -T kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap
 | Требование | Файлы |
 |---|---|
 | Стенд и подключения | [compose.yaml](compose.yaml), [Dockerfile](airflow/Dockerfile), [init.sh](airflow/init.sh), [clickhouse.xml](clickhouse.xml) |
-| Набор и регистрация | [Карточка](https://huggingface.co/datasets/mospira/sp500-daily-candles-2025), [CSV](data/sp500-daily-tickers-2025.csv), [выписка](evidence/registry.png) |
+| Набор и регистрация | [Карточка](https://huggingface.co/datasets/mospira/sp500-daily-candles-2025), [CSV](data/daily-tickers-2025.csv), [выписка](evidence/registry.png) |
 | Схема и полная инициализация | [Диаграмма](evidence/architecture.svg), [01_init.sql](sql/01_init.sql) |
-| Генератор и оркестрация | [Producer](stream_generator.py), [Watcher](airflow/dags/sp500_kafka_watcher_dag.py), [Callbacks](airflow/dags/sp500_callbacks.py), [ETL](airflow/dags/sp500_incremental_etl_dag.py) |
+| Генератор и оркестрация | [Producer](stream_generator.py), [Watcher](airflow/dags/lr8_kafka_watcher_dag.py), [Callbacks](airflow/dags/lr8_callbacks.py), [ETL](airflow/dags/lr8_incremental_etl_dag.py) |
 | Сверка слоёв | [SQL](sql/04_checks.sql), [проверка CSV и групп](verify.py), [протокол](evidence/checks.txt) |
 | Измерения | [benchmark.py](benchmark.py), [SQL](sql/06_benchmark.sql), [планы и метрики](measurements/) |
 | Результаты | [Скриншоты, Kafka CLI и логи](evidence/) |

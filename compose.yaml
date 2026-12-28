@@ -1,6 +1,6 @@
-name: lr8-sp500
+name: lr8
 x-airflow: &airflow
-  image: lr8-sp500-airflow:2.11.2
+  image: lr8-airflow:2.11.2
   build: ./airflow
   environment: &env
     AIRFLOW__CORE__FERNET_KEY: ${LAB_FERNET_KEY:?Run python lab.py setup first}

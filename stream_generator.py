@@ -6,7 +6,7 @@ from collections import Counter
 from pathlib import Path
 
 TOPIC = "sp500_stream"
-CSV = Path(__file__).parent / "data" / "sp500-daily-tickers-2025.csv"
+CSV = Path(__file__).parent / "data" / "daily-tickers-2025.csv"
 FIELDS = ["ticker", "date", "open", "high", "low", "close", "volume"]
 FAULTS = [
     ("volume", "-1"), ("date", "not-a-date"), ("ticker", ""),

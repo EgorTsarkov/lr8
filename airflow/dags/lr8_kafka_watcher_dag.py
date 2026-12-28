@@ -2,7 +2,7 @@ from airflow import DAG
 from airflow.operators.trigger_dagrun import TriggerDagRunOperator
 from airflow.providers.apache.kafka.operators.consume import ConsumeFromTopicOperator
 from airflow.providers.apache.kafka.sensors.kafka import AwaitMessageSensor as KafkaSensor
-from sp500_callbacks import DEFAULT_ARGS
+from lr8_callbacks import DEFAULT_ARGS
 
 KAFKA_CONN_ID = "kafka_default"
 TOPIC_NAME = "sp500_stream"
@@ -23,12 +23,12 @@ with DAG(
 ) as dag:
     wait_for_kafka_stream = AwaitMessageSensor(
         task_id="wait_for_kafka_stream", kafka_config_id=KAFKA_CONN_ID,
-        topics=[TOPIC_NAME], apply_function="sp500_callbacks.check_kafka_message",
+        topics=[TOPIC_NAME], apply_function="lr8_callbacks.check_kafka_message",
         poll_timeout=5, poll_interval=10, deferrable=True,
     )
     consume_microbatch = ConsumeFromTopicOperator(
         task_id="consume_microbatch", kafka_config_id=KAFKA_CONN_ID,
-        topics=[TOPIC_NAME], apply_function="sp500_callbacks.process_consumed_batch",
+        topics=[TOPIC_NAME], apply_function="lr8_callbacks.process_consumed_batch",
         commit_cadence="end_of_operator",
         max_messages=125000, max_batch_size=50, poll_timeout=10,
     )

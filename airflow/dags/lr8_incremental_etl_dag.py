@@ -6,7 +6,7 @@ from airflow.decorators import task, task_group
 from airflow.providers.clickhousedb.hooks.clickhouse import ClickHouseHook
 from airflow.providers.common.sql.operators.sql import SQLExecuteQueryOperator
 from airflow.providers.common.sql.sensors.sql import SqlSensor
-from sp500_callbacks import DEFAULT_ARGS
+from lr8_callbacks import DEFAULT_ARGS
 
 CLICKHOUSE_CONN_ID = "click_test"
 WATERMARK = """
